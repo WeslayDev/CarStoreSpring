@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form JSON → Spring</title>
+</head>
+<body>
+<h1>Preencha os dados a seguir</h1>
+
+<form id="form">
+  <label>Nome: <input id="nome" name="nome" required /></label>
+  <br/>
+  <label>Idade: <input id="idade" name="idade" type="number" /></label>
+  <br/>
+  <button type="submit">Enviar</button>
+</form>
+
+<h2>Resposta</h2>
+<pre id="out"></pre>
+
+<script>
+  const form = document.getElementById('form');
+  const out = document.getElementById('out');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const data = {
+      nome: document.getElementById('nome').value,
+      idade: document.getElementById('idade').value
+              ? Number(document.getElementById('idade').value)
+              : null
+    };
+
+    try {
+      const resp = await fetch('/api/hello', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const json = await resp.json();
+      out.textContent = JSON.stringify(json, null, 2);
+    } catch (err) {
+      out.textContent = 'Erro: ' + err.message;
+    }
+  });
+</script>
+</body>
+</html>
