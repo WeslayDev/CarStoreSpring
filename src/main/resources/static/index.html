@@ -11,7 +11,7 @@
 <form id="form">
   <label>Nome: <input id="nome" name="nome" required /></label>
   <br/>
-  <label>Idade: <input id="idade" name="idade" type="number" /></label>
+  <label>Modelo: <input id="modelo" name="modelo" /></label>
   <br/>
   <button type="submit">Enviar</button>
 </form>
@@ -26,11 +26,9 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const data = {
-      nome: document.getElementById('nome').value,
-      idade: document.getElementById('idade').value
-              ? Number(document.getElementById('idade').value)
-              : null
+  const data = {
+  nome: document.getElementById('nome').value,
+  modelo: document.getElementById('modelo').value || null
     };
 
     try {

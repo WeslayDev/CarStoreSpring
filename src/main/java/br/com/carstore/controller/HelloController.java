@@ -16,6 +16,6 @@ public class HelloController {
     @PostMapping("/hello")
     public GreetingResponse hello(@RequestBody GreetingRequest req) {
         String nome = (req.getNome() == null || req.getNome().isBlank()) ? "mundo" : req.getNome();
-        return new GreetingResponse("Olá, " + nome + "!" + " Sua idade é: " + req.getIdade());
+        return new GreetingResponse("Seu carro é um: " + nome + "!" + " e o modelo é o: " + req.getModelo());
     }
 }
